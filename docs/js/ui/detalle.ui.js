@@ -39,15 +39,15 @@ export function dibujarGrafico(datosHourly) {
     new Chart(lienzo, {
         type: 'line', // Tipo de gráfico: líneas
         data: {
-            labels: horasLimpias, // <-- AQUÍ ENLAZAS EL EJE X (TIEMPO)
+            labels: horasLimpias,
             datasets: [
                 {
                     label: 'Altura de ola (m)',
-                    data: datosHourly.wave_height, // <-- AQUÍ ENLAZAS LOS DATOS DE OLAS
+                    data: datosHourly.wave_height, 
                     borderColor: '#2c3e50',
                     backgroundColor: 'rgba(44, 62, 80, 0.2)',
                     borderWidth: 2,
-                    tension: 0.3, // Suaviza las curvas de la línea
+                    tension: 0.3,
                     fill: true
                 }
             ]
@@ -76,28 +76,25 @@ export function mostrarErrorGrafico() {
     let descripcion = crearElemento("p", "", "Comprueba tu conexión a internet o inténtalo de nuevo en unos minutos.")
     let btnReintentar = crearElemento("button", "btn-detail", "Reintentar");
 
-    btnReintentar.addEventListener(('click'), () => {
+    btnReintentar.addEventListener('click', () => {
         window.location.reload();
     })
     contenedorError.append(tituloError, descripcion, btnReintentar);
-
 
     contenedorGrafico.append(contenedorError);
 }
 
 export function mostrarSpinnerDetalle() {
-
     let contenedorCanvas = document.querySelector(".contenedor-canvas");
     contenedorCanvas.innerHTML = "";
 
     // Crear contenedor Spinner
     let contenedorSpinner = crearElemento("div", "spinner-container");
     let divSpinner = crearElemento("div", "spinner");
-    let partesMarinos = crearElemento("p", "", "Cargando datos...");
+    let textoCargando = crearElemento("p", "", "Cargando datos...");
 
-    divSpinner.append(partesMarinos);
-    contenedorSpinner.append(divSpinner);
-
+    // Metemos la rueda Y el texto directamente en el contenedor principal
+    contenedorSpinner.append(divSpinner, textoCargando);
+    // y el spinner al contenedor Canvas
     contenedorCanvas.append(contenedorSpinner);
-
 }

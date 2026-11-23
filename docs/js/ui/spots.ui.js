@@ -3,10 +3,16 @@
 import { CONFIG_KPIS } from "../data/kpis.data.js";
 import { crearElemento } from "../utils/dom.util.js";
 
-export function mostrarSpots(partesMarinos) {
+export function mostrarSpots(partesMarinos, urlDetalle = "./pages/detalle.html") {
 
     let seccionSpot = document.querySelector("#spots-grid");
     seccionSpot.innerHTML = "";
+
+    // Comprobar si el array viene vacío o no. Depende si viene de los filtros o de la API
+    if(partesMarinos.length ===0) {
+        return;
+    }
+
 
     for(let i = 0; i < partesMarinos.length; i++) {
         //========================
@@ -74,8 +80,8 @@ export function mostrarSpots(partesMarinos) {
             let btnDetalles = crearElemento("button", "btn-detail", "Ver detalles");
 
             btnDetalles.addEventListener("click", () => {
-                sessionStorage.setItem("idSpot", partesMarinos[i].spot.id);
-                window.location.href = "./pages/detalle.html";
+                //sessionStorage.setItem("idSpot", partesMarinos[i].spot.id);
+                window.location.href = `${urlDetalle}?id=${partesMarinos[i].spot.id}`;
             });
 
         // Añadir cabecera, provincia, KPIs y botón detalle a la tarjeta spot
@@ -97,11 +103,10 @@ export function mostrarMensajeError() {
     let descripcion = crearElemento("p", "", "Comprueba tu conexión a internet o inténtalo de nuevo en unos minutos.")
     let btnReintentar = crearElemento("button", "btn-detail", "Reintentar");
 
-    btnReintentar.addEventListener(('click'), () => {
+    btnReintentar.addEventListener('click', () => {
         window.location.reload();
     })
     contenedorError.append(tituloError, descripcion, btnReintentar);
-
 
     seccionSpot.append(contenedorError);
 }
@@ -115,8 +120,8 @@ export function mostrarSpinner() {
     let divSpinner = crearElemento("div", "spinner");
     let partesMarinos = crearElemento("p", "", "Cargando datos...");
 
-    divSpinner.append(partesMarinos);
-    contenedorSpinner.append(divSpinner);
+    //divSpinner.append(partesMarinos);
+    contenedorSpinner.append(divSpinner, partesMarinos);
 
     seccionSpot.append(contenedorSpinner);
 }

@@ -25,6 +25,16 @@ const spotsJson = `[
         "orientacionMar": 350
     },
     {
+        "id": "roca-puta",
+        "nombre": "Roca Puta (Getaria)",
+        "provincia": "Gipuzkoa",
+        "nivel": "Experto",
+        "descripcion": "Ola de derecha de clase mundial sobre fondo de roca que despierta con marejadas grandes del noroeste.",
+        "latitud": 43.3075,
+        "longitud": -2.2167,
+        "orientacionMar": 345
+    },
+    {
         "id": "mundaka",
         "nombre": "Mundaka",
         "provincia": "Bizkaia",
@@ -55,7 +65,7 @@ const spotsJson = `[
         "orientacionMar": 325
     },
     {
-        "id": "meñakoz",
+        "id": "menakoz",
         "nombre": "Meñakoz (Barrika)",
         "provincia": "Bizkaia",
         "nivel": "Experto",
@@ -64,15 +74,86 @@ const spotsJson = `[
         "longitud": -3.0078,
         "orientacionMar": 320
     },
+    {   "id": "hendaya",
+        "nombre": "Hendaya",
+        "provincia": "Iparralde (Francia)",
+        "nivel": "Todos los niveles",
+        "descripcion": "Extenso arenal protegido ideal para iniciación y longboard cuando el mar está muy grande en el resto de la costa.",
+        "latitud": 43.3742,
+        "longitud": -1.7764,
+        "orientacionMar": 330
+    },
+    {
+        "id": "biarritz",
+        "nombre": "Côte des Basques (Biarritz)",
+        "provincia": "Iparralde (Francia)",
+        "nivel": "Todos los niveles",
+        "descripcion": "Cuna del surf europeo. Playa icónica rodeada de acantilados con olas largas y suaves, ideal en marea baja y media.",
+        "latitud": 43.4783,
+        "longitud": -1.5664,
+        "orientacionMar": 300
+    },
+    {
+        "id": "hossegor",
+        "nombre": "La Gravière (Hossegor)",
+        "provincia": "Las Landas (Francia)",
+        "nivel": "Experto",
+        "descripcion": "Considerado uno de los mejores beach breaks del mundo, famoso por sus tubos potentes y rápidos cerca de la orilla.",
+        "latitud": 43.6653,
+        "longitud": -1.4425,
+        "orientacionMar": 285
+    },
     {
         "id": "nazare",
         "nombre": "Nazaré",
         "provincia": "Leiria (Portugal)",
         "nivel": "Experto",
+        "descripcion": "Meca mundial del surf de olas gigantes gracias al cañón submarino de Nazaré, que amplifica el tamaño del oleaje.",
         "latitud": 39.6012,
         "longitud": -9.0710,
         "orientacionMar": 270
+    },
+    {
+        "id": "pipeline",
+        "nombre": "Banzai Pipeline (Oahu)",
+        "provincia": "Hawái (EE. UU.)",
+        "nivel": "Experto",
+        "descripcion": "La ola más famosa del mundo. Rompe con extrema potencia y tubos perfectos sobre un arrecife de coral poco profundo en la costa norte de Oahu.",
+        "latitud": 21.6640,
+        "longitud": -158.0539,
+        "orientacionMar": 315
+    },
+    {
+        "id": "mavericks",
+        "nombre": "Mavericks (Half Moon Bay)",
+        "provincia": "California (EE. UU.)",
+        "nivel": "Experto",
+        "descripcion": "Icónica ola gigante de aguas gélidas al norte de California, generada por una formación rocosa submarina que levanta muros de agua masivos en invierno.",
+        "latitud": 37.4957,
+        "longitud": -122.4967,
+        "orientacionMar": 270
+    },
+    {
+        "id": "uluwatu",
+        "nombre": "Uluwatu (Bali)",
+        "provincia": "Bali (Indonesia)",
+        "nivel": "Avanzado",
+        "descripcion": "El templo del surf en Indonesia. Una ola de izquierda larga, rápida y con múltiples secciones que rompe sobre arrecife bajo un acantilado.",
+        "latitud": -8.8149,
+        "longitud": 115.0884,
+        "orientacionMar": 225
+    },
+    {
+        "id": "teahupoo",
+        "nombre": "Teahupo'o (Tahití)",
+        "provincia": "Polinesia Francesa (Oceanía)",
+        "nivel": "Experto",
+        "descripcion": "Famosa por tener la ola más pesada y gruesa del planeta, rompiendo con fuerza extrema sobre un arrecife de coral muy superficial.",
+        "latitud": -17.8669,
+        "longitud": -149.2533,
+        "orientacionMar": 210
     }
+
 ]`;
 
 const spots = JSON.parse(spotsJson);

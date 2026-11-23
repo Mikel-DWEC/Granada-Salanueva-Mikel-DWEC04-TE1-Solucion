@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+        <link rel="stylesheet" href="../css/style.css"/>
+        <title>DWEC04 - WaveWatch - Filtros</title>
+    </head>
+    <body>
+
+        <header>
+            <div>
+                <h1>🏄‍♀️ WaveWatch 🏄‍♀️</h1>
+                <h2>Explora y filtra spots</h2>
+                <p>Filtra las playas según el nivel, el viento y la altura de ola actual.</p>
+        
+                <nav class="main-nav">
+                    <a href="../index.html" class="nav-link">🌊 Resumen</a>
+                    <a href="./filtros.html" class="nav-link active">🔍 Explorar y Filtrar</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="contenedor layout-explorar">
+            <!-- COLUMNA IZQUIERDA: Panel de filtros -->
+            <aside class="filtros-sidebar">
+                <h3>🔍 Filtrar Spots</h3>
+
+                <div class="filtro-grupo">
+                    <label for="filtro-provincia">Provincia</label>
+                    <select id="filtro-provincia">
+                        <option value="todas">Todas las provincias</option>
+                        <!-- Rellenaremos esto automáticamente desde JS con los datos de los spots-->
+                    </select>
+                </div>
+
+                <div class="filtro-grupo">
+                    <label for="filtro-nivel">Nivel del spot</label>
+                    <select id="filtro-nivel">
+                        <option value="todos">Todos los niveles</option>
+                        <option value="Todos los niveles">Iniciación / Todos</option>
+                        <option value="Intermedio">Intermedio</option>
+                        <option value="Avanzado">Avanzado</option>
+                        <option value="Experto">Experto</option>
+                    </select>
+                </div>
+
+                <div class="filtro-grupo">
+                    <label for="filtro-ola">Altura de ola</label>
+                    <select id="filtro-ola">
+                        <option value="todas">Cualquier altura</option>
+                        <option value="pequena">Suaves (&lt; 1m)</option>
+                        <option value="media">Moderadas (1m - 2m)</option>
+                        <option value="grande">Grandes (&gt; 2m)</option>
+                    </select>
+                </div>
+
+                <div class="filtro-grupo">
+                    <label for="filtro-viento">Tipo de viento</label>
+                    <select id="filtro-viento">
+                        <option value="todos">Cualquier viento</option>
+                        <option value="Offshore">Offshore (Ideal)</option>
+                        <option value="Cross-shore">Cross-shore</option>
+                        <option value="Onshore">Onshore</option>
+                    </select>
+                </div>
+
+                <button id="btn-limpiar" class="btn-limpiar">Limpiar filtros</button>
+            </aside>
+
+            <!-- COLUMNA DERECHA: Rejilla de spots -->
+            <section id="spots-grid"></section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 WaveWatch - DWEC04 TE1 - Mikel Granada (Datos proporcionados por Open-Meteo)</p>
+        </footer>
+        <script type="text/javascript" src="../js/lib/jquery_3.7.1.js"></script>
+        <script type="module" src="../js/filtros.js"></script>
+    </body>
+</html>

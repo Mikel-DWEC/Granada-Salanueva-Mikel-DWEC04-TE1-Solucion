@@ -6,21 +6,18 @@ import { ParteMarino } from "../models/parte-marino.model.js";
 
 const URL_BASE = "https://marine-api.open-meteo.com/v1/marine?";
 
-
-function consultarAPI(uri) {
-
-    return fetch(uri)
-        .then(respuesta => {
-            if (!respuesta.ok) throw new Error("Error al consultar los datos en el servidor");
-            return respuesta.json();
-        })
-
+async function consultarAPI(uri) {
+    
+    const respuesta = await fetch(uri);
+    if(!respuesta.ok) {
+        throw new Error("Error al consultar los datos en el servidor");
+    }
+    
+    return await respuesta.json();
 }
 
-export function obtenerParteResumen() {
+export async function obtenerParteResumen() {
 
-    //let url = "https://marine-api.open-meteo.com/v1/marine?";
-    //let url = "https://marin-api.open-meteo.com/v1/marine?";
     let latitudes = "latitude=";
     let longitudes = "longitude=";
     let parametros = "current=";
@@ -48,14 +45,13 @@ export function obtenerParteResumen() {
     let playas = latitudes + "&" + longitudes;
     let uri = URL_BASE + playas + "&" + parametros;
 
-    return consultarAPI(uri)
-        .then(datosApi => {
-            return SPOTS_BD.map((spot, i) => new ParteMarino(spot, datosApi[i]));
-        });
+    const datosAPI = await consultarAPI(uri);
     
+    return SPOTS_BD.map((spot, i) => new ParteMarino(spot, datosAPI[i]));
+   
 }
 
-export function obtenerDetalleSpot(spot) {
+export async function obtenerDetalleSpot(spot) {
 
     let url = "https://marine-api.open-meteo.com/v1/marine?";
     let latitud = "latitude=" + spot.latitud;
@@ -65,15 +61,14 @@ export function obtenerDetalleSpot(spot) {
 
     let uri = url + playa + "&" + parametros;
 
-    return consultarAPI(uri);
+    return await consultarAPI(uri);
 
 }
 
 export function buscarSpot(idSpot) {
-    
+
     return SPOTS_BD.find(spot => spot.id === idSpot);
 
-    
 }
 
 export function filtrarPrevisionPorHoras(prevision, horas) {
@@ -82,4 +77,5 @@ export function filtrarPrevisionPorHoras(prevision, horas) {
         "time": prevision.time.slice(0, horas),
         "wave_height": prevision.wave_height.slice(0, horas)
     }
+
 }

@@ -5,8 +5,10 @@ import { pintarInfoSpot, dibujarGrafico, mostrarErrorGrafico, mostrarSpinnerDeta
 
 $(document).ready(function() {
 
-    let idSpot = sessionStorage.getItem("idSpot");
-
+    const params = new URLSearchParams(window.location.search);
+    // Extraemos el id del spot
+    const idSpot = params.get('id');
+    
     // 1. Comprobamos primero que exista el ID antes de hacer nada
     if (!idSpot) {
         window.location.href = "../index.html";
@@ -26,22 +28,20 @@ $(document).ready(function() {
     // 4. Pedimos los datos a la API del spot actual y dibujamos el gráfico
     let datosHorariosCompleto = null;
     mostrarSpinnerDetalle();
-    obtenerDetalleSpot(spotActual) 
-        .then(datosApi => {
-            if (datosApi && datosApi.hourly) {
+    buscarDetalleSpot(spotActual);
+
+    async function buscarDetalleSpot(spot) {
+        try {
+            const datosApi = await obtenerDetalleSpot(spot);
+            if(datosApi && datosApi.hourly) {
                 datosHorariosCompleto = datosApi.hourly;
                 dibujarGrafico(filtrarPrevisionPorHoras(datosHorariosCompleto, 24));
             }
-        })
-        .catch(error => {
+        } catch(error) {
             console.log(error);
             mostrarErrorGrafico();
-        })
-
-    let btnVolver = document.querySelector("#btn-volver");
-    btnVolver.addEventListener('click', () => {
-        window.location.href = "../index.html";
-    })
+        }
+    }
 
     let btn24Horas = document.querySelector('[data-dias="1"]');
     btn24Horas.addEventListener('click',() => {
@@ -62,6 +62,6 @@ $(document).ready(function() {
         dibujarGrafico(filtrarPrevisionPorHoras(datosHorariosCompleto, 72));
         btn72Horas.classList.add("active");
         btn24Horas.classList.remove("active");
-    })
-});
+    })    
 
+});
