@@ -53,13 +53,12 @@ export async function obtenerParteResumen() {
 
 export async function obtenerDetalleSpot(spot) {
 
-    let url = "https://marine-api.open-meteo.com/v1/marine?";
     let latitud = "latitude=" + spot.latitud;
     let longitud = "longitude=" + spot.longitud;
     let playa = latitud + "&" + longitud;
-    let parametros = "hourly=wave_height,wave_direction,wind_wave_direction&forecast_days=7";
+    let parametros = "hourly=wave_height&forecast_days=7";
 
-    let uri = url + playa + "&" + parametros;
+    let uri = URL_BASE + playa + "&" + parametros;
 
     return await consultarAPI(uri);
 

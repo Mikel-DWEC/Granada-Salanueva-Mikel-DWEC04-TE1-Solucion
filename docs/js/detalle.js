@@ -5,27 +5,27 @@ import { pintarInfoSpot, dibujarGrafico, mostrarErrorGrafico, mostrarSpinnerDeta
 
 $(document).ready(function() {
 
+    // 1. Extraemos el id del spot pasado como parámetro en la URL
     const params = new URLSearchParams(window.location.search);
-    // Extraemos el id del spot
     const idSpot = params.get('id');
     
-    // 1. Comprobamos primero que exista el ID antes de hacer nada
+    // 2. Comprobamos primero que exista el ID antes de hacer nada
     if (!idSpot) {
         window.location.href = "../index.html";
         return;
     }
 
-    // 2. Buscamos el spot y comprobamos que sea válido
+    // 3. Buscamos el spot y comprobamos que sea válido
     const spotActual = buscarSpot(idSpot);
     if (!spotActual) {
         window.location.href = "../index.html";
         return;
     }
 
-    // 3. Pintamos la cabecera y descripción
+    // 4. Renderizamos la cabecera y descripción
     pintarInfoSpot(spotActual);
 
-    // 4. Pedimos los datos a la API del spot actual y dibujamos el gráfico
+    // 5. Pedimos los datos a la API del spot actual y dibujamos el gráfico
     let datosHorariosCompleto = null;
     mostrarSpinnerDetalle();
     buscarDetalleSpot(spotActual);
@@ -43,6 +43,7 @@ $(document).ready(function() {
         }
     }
 
+    // 6. Damos vida a los botones previsión
     let btn24Horas = document.querySelector('[data-dias="1"]');
     btn24Horas.addEventListener('click',() => {
         if(!datosHorariosCompleto) {

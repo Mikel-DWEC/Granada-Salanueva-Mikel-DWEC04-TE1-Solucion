@@ -9,10 +9,9 @@ export function mostrarSpots(partesMarinos, urlDetalle = "./pages/detalle.html")
     seccionSpot.innerHTML = "";
 
     // Comprobar si el array viene vacío o no. Depende si viene de los filtros o de la API
-    if(partesMarinos.length ===0) {
+    if(!partesMarinos || partesMarinos.length === 0) {
         return;
     }
-
 
     for(let i = 0; i < partesMarinos.length; i++) {
         //========================
@@ -120,7 +119,6 @@ export function mostrarSpinner() {
     let divSpinner = crearElemento("div", "spinner");
     let partesMarinos = crearElemento("p", "", "Cargando datos...");
 
-    //divSpinner.append(partesMarinos);
     contenedorSpinner.append(divSpinner, partesMarinos);
 
     seccionSpot.append(contenedorSpinner);
