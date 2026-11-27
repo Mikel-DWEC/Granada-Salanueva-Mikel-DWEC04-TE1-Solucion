@@ -27,7 +27,7 @@ export function cargarProvincias(spots) {
     })
 }
 
-export function aplicarFiltros(spots) {
+function aplicarFiltros(spots) {
     if(spots.length === 0) {
         return;
     }
